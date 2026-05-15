@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-inter bg-primary-bg text-primary-text antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-accent-blue/20 text-primary-text;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-xl;
+  }
+
+  .glass-card-dark {
+    @apply bg-white/50 backdrop-blur-lg border border-gray-200/50 shadow-lg;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  .glow-border {
+    @apply relative;
+  }
+
+  .glow-border::before {
+    content: '';
+    @apply absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-2xl opacity-0 blur transition-opacity duration-500;
+  }
+
+  .glow-border:hover::before {
+    @apply opacity-30;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold text-white 
+           bg-gradient-to-r from-blue-500 to-cyan-400 rounded-xl
+           shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/40
+           transition-all duration-300 hover:-translate-y-0.5 overflow-hidden;
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold text-primary-text
+           bg-white border border-gray-200 rounded-xl
+           shadow-sm hover:shadow-lg hover:border-blue-200
+           transition-all duration-300 hover:-translate-y-0.5;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Smooth focus styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-accent-blue/50 ring-offset-2 rounded-lg;
+}
